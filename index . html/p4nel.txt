@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moderasyon Paneli — Ana Site</title>
+  <style>
+    :root {
+      --bg: #0f1724;
+      --panel: #0b1220;
+      --accent: #6ee7b7;
+      --muted: #94a3b8;
+      --danger: #ff6b6b;
+      --glass: rgba(255, 255, 255, 0.03);
+      --radius: 10px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    * { box-sizing: border-box }
+    html, body {
+      height: 100%; margin: 0;
+      background: linear-gradient(180deg, #071022 0%, #0f1724 100%);
+      color: #e6eef8;
+    }
+    .app {
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 18px;
+      min-height: 72vh;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      font-size: 18px;
+      margin: 0;
+      color: var(--accent);
+    }
+    header .status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    /* Chat column */
+    .chat-col {
+      background: var(--panel);
+      padding: 12px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-feed {
+      flex: 1;
+      overflow: auto;
+      padding: 8px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    }
+    .message {
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .msg-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5a4, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .msg-body { flex: 1; }
+    .msg-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .username { font-weight: 700; color: #dfffe6; }
+    .time { font-size: 12px; color: var(--muted); }
+    .msg-text { color: #d7e9f5; line-height: 1.3; }
+    .msg-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .msg-action-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .msg-action-btn:hover { color: #45a049; }
+    /* Right column */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel {
+      background: var(--panel);
+      padding: 12px;
+      border-radius: var(--radius);
+    }
+    .users {
+      max-height: 36vh;
+      overflow: auto;
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border-bottom: 1px solid var(--glass);
+    }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .user-name { color: #e6eef8; }
+    /* Highlighted message */
+    .highlight {
+      box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.08);
+      border-left: 3px solid var(--accent);
+      background: linear-gradient(90deg, rgba(110, 231, 183, 0.02), transparent);
+    }
+    /* Navigation for main site */
+    .nav {
+      margin-bottom: 20px;
+    }
+    .nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 15px;
+      font-size: 16px;
+    }
+    .nav a:hover { color: #45a049; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Navigation for Main Site -->
+    <div class="nav">
+      <a href="#home">Ana Sayfa</a>
+      <a href="#about">Hakkında</a>
+      <a href="#panel">Panel</a>
+    </div>
+
+    <!-- Chat Column -->
+    <div class="chat-col">
+      <header>
+        <h1>Moderasyon Paneli</h1>
+        <span class="status">Çevrimiçi</span>
+      </header>
+      <div class="chat-feed">
+        <div class="message">
+          <div class="msg-avatar">U</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="username">User123</span>
+              <span class="time">14:32</span>
+            </div>
+            <p class="msg-text">Merhaba, bir sorun mu var?</p>
+            <div class="msg-actions">
+              <button class="msg-action-btn">Sil</button>
+              <button class="msg-action-btn">Uyarı</button>
+            </div>
+          </div>
+        </div>
+        <div class="message highlight">
+          <div class="msg-avatar">M</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="username">Mod123</span>
+              <span class="time">14:33</span>
+            </div>
+            <p class="msg-text">Evet, kural ihlali tespit edildi.</p>
+            <div class="msg-actions">
+              <button class="msg-action-btn">Sil</button>
+              <button class="msg-action-btn">Ban</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="side">
+      <div class="panel users">
+        <h2>Kullanıcılar</h2>
+        <div class="user-row">
+          <div class="user-avatar">U1</div>
+          <span class="user-name">User123</span>
+        </div>
+        <div class="user-row">
+          <div class="user-avatar">M1</div>
+          <span class="user-name">Mod123</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Basit interaktiflik (örneğin mesaj silme)
+    document.querySelectorAll('.msg-action-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const action = this.textContent;
+        const message = this.closest('.message');
+        if (action === 'Sil') {
+          message.style.display = 'none';
+          alert('Mesaj silindi!');
+        } else if (action === 'Uyarı' || action === 'Ban') {
+          alert(`${action} işlemi uygulandı!`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
